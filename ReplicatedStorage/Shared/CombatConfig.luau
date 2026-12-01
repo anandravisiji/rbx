@@ -1,53 +1,141 @@
---CombatConfig.lua
+-- CombatConfig.lua
+-- ReplicatedStorage.Shared
+-- ModuleScript
+
+local CombatEnums =
+	require(
+		script.Parent:WaitForChild("CombatEnums")
+	)
 
 local CombatConfig = {}
 
-CombatConfig.Combo = {
-	MaxCombo = 4,
-	ResetTime = 1
+--------------------------------------------------
+-- VALID STATES
+--------------------------------------------------
+
+CombatConfig.ValidStates = {
+
+	[CombatEnums.State.Idle] = true,
+
+	[CombatEnums.State.Attacking] = true,
+
+	[CombatEnums.State.Blocking] = true,
+
+	[CombatEnums.State.Parrying] = true,
+
+	[CombatEnums.State.Stunned] = true,
+
 }
+
+--------------------------------------------------
+-- VALID STATE TRANSITIONS
+--------------------------------------------------
+
+CombatConfig.ValidTransitions = {
+
+	--------------------------------------------------
+	-- IDLE
+	--------------------------------------------------
+
+	[CombatEnums.State.Idle] = {
+
+		[CombatEnums.State.Attacking] = true,
+
+		[CombatEnums.State.Blocking] = true,
+
+		[CombatEnums.State.Stunned] = true,
+
+	},
+
+	--------------------------------------------------
+	-- ATTACKING
+	--------------------------------------------------
+
+	[CombatEnums.State.Attacking] = {
+
+		[CombatEnums.State.Idle] = true,
+
+		[CombatEnums.State.Stunned] = true,
+
+	},
+
+	--------------------------------------------------
+	-- BLOCKING
+	--------------------------------------------------
+
+	[CombatEnums.State.Blocking] = {
+
+		[CombatEnums.State.Idle] = true,
+
+		[CombatEnums.State.Parrying] = true,
+
+		[CombatEnums.State.Stunned] = true,
+
+	},
+
+	--------------------------------------------------
+	-- PARRYING
+	--------------------------------------------------
+
+	[CombatEnums.State.Parrying] = {
+		[CombatEnums.State.Blocking] = true,
+		[CombatEnums.State.Idle] = true,
+		[CombatEnums.State.Stunned] = true,
+	},
+
+	--------------------------------------------------
+	-- STUNNED
+	--------------------------------------------------
+
+	[CombatEnums.State.Stunned] = {
+
+		[CombatEnums.State.Idle] = true,
+
+	},
+
+}
+
+--------------------------------------------------
+-- ATTACK
+--------------------------------------------------
 
 CombatConfig.Attack = {
-	Enabled = true,
-	Damage = 10,
-	BufferTime = 0.25,
-	Hitstop = 0,
-}
-
-CombatConfig.Animation = {
-	AttackBlend = 0.05,
-	BlockBlend = 0.10,
-	IdleBlend = 0.15,
-}
-
-CombatConfig.Hitbox = {
-	Size = Vector3.new(5,5,5),
-	Offset = CFrame.new(0,0,-4),
-}
-
---------------------------------------------------
--- BLOCK
---------------------------------------------------
-
-CombatConfig.Block = {
 
 	Enabled = true,
 
-	DamageMultiplier = 0,
+}
 
-	MinBlockTime = 0,
+--------------------------------------------------
+-- DEFENSE
+--------------------------------------------------
+
+CombatConfig.Defense = {
+
+	BlockEnabled = true,
+
+	ParryEnabled = true,
 
 }
 
 --------------------------------------------------
--- STUN
+-- COMBAT TIMING
 --------------------------------------------------
 
-CombatConfig.Stun = {
+CombatConfig.Timing = {
+
+	ParryWindow = 0.2,
+
+}
+
+--------------------------------------------------
+-- COMBAT BUFFER
+--------------------------------------------------
+
+CombatConfig.Buffer = {
 
 	Enabled = true,
 
-	Duration = 0.75,
+	Duration = 0.2,
 
 }
 

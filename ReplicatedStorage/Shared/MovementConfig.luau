@@ -1,4 +1,6 @@
---MovementConfig.lua
+-- MovementConfig.lua
+-- ReplicatedStorage.Shared
+-- ModuleScript
 
 local MovementConfig = {}
 
@@ -12,19 +14,14 @@ MovementConfig.Base = {
 
 	JumpPower = 50,
 
-	AutoRotate = true,
+	Acceleration = 0,
+
+	Deceleration = 0,
 
 }
---------------------------------------------------
--- RUN
---------------------------------------------------
 
-MovementConfig.Run = {
-
-	Enabled = true,
-
-	SpeedBonus = 10,
-
+MovementConfig.Combat = {
+	WalkSpeed = 5,
 }
 
 --------------------------------------------------
@@ -35,15 +32,26 @@ MovementConfig.Sprint = {
 
 	Enabled = true,
 
-	SpeedBonus = 10,
+	Speed = 18,
+
+	Acceleration = 0,
+
+	Deceleration = 0,
 
 }
 
+--------------------------------------------------
+-- JUMP
+--------------------------------------------------
 
-MovementConfig.Block = {
-	
-	SpeedMultiplier = 0.5
-	
+MovementConfig.Jump = {
+	Enabled = true,
+	WalkSpeed = 2,
+	BasePower = 50,
+	MaxPower = 100,
+	ChargeTime = 1,
+
+	MaximumAirJumps = 0,
 }
 
 --------------------------------------------------
@@ -54,101 +62,155 @@ MovementConfig.Dash = {
 
 	Enabled = true,
 
-	Speed = 100,
+	Speed = 60,
 
-	Duration = 0.40,
+	Duration = 0.25,
 
-	Cooldown = 0.7,
+	Cooldown = 1,
 
-	CurveExponent = 2,
-
-	AllowAirDash = false,
-
-}
-
-MovementConfig.Combat = {
-
-	BlockSpeedMultiplier = 0.5,
+	Drag = 0.85,
 
 }
 
 --------------------------------------------------
--- CAMERA
+-- AIR MOVEMENT
 --------------------------------------------------
 
-MovementConfig.Camera = {
+MovementConfig.Air = {
 
-	--------------------------------------------------
-	-- GENERAL
-	--------------------------------------------------
+	Enabled = true,
 
-	DefaultFOV = 70,
+	AirControl = 1,
 
-	Smoothness = 10,
+}
 
+--------------------------------------------------
+-- LANDING
+--------------------------------------------------
 
-	--------------------------------------------------
-	-- SHIFT LOCK
-	--------------------------------------------------
+MovementConfig.Landing = {
 
-	ShiftLock = {
+	High = {
 
-		Offset = Vector3.new(
-			1.75,
-			0.75,
-			0
-		),
-
-		Distance = 8,
+		RecoveryDuration = 0.7,
 
 	},
 
+	Heroic = {
 
-	--------------------------------------------------
-	-- MOVEMENT PROFILES
-	--------------------------------------------------
+		RecoveryDuration = 1.6,
+
+	},
+
+}
+
+--------------------------------------------------
+-- VALID STATES
+--------------------------------------------------
+
+MovementConfig.ValidStates = {
+
+	Idle = true,
+
+	Walk = true,
+
+	Sprint = true,
+
+	Jump = true,
+
+	Fall = true,
+
+	Land = true,
+
+	Dash = true,
+
+}
+
+--------------------------------------------------
+-- VALID TRANSITIONS
+--------------------------------------------------
+
+MovementConfig.ValidTransitions = {
 
 	Idle = {
 
-		Distance = 8,
-		Height = 0,
-		FOV = 70,
+		Walk = true,
+
+		Sprint = true,
+
+		Jump = true,
+
+		Dash = true,
 
 	},
 
 	Walk = {
 
-		Distance = 8.2,
-		Height = 0,
-		FOV = 70,
+		Idle = true,
 
-	},
+		Sprint = true,
 
-	Run = {
+		Jump = true,
 
-		Distance = 8.5,
-		Height = 0.1,
-		FOV = 74,
+		Dash = true,
 
 	},
 
 	Sprint = {
 
-		Distance = 9.5,
-		Height = 0.2,
-		FOV = 80,
+		Idle = true,
+
+		Walk = true,
+
+		Jump = true,
+
+		Dash = true,
 
 	},
 
-}
+	Jump = {
 
---------------------------------------------------
--- ANIMATION
---------------------------------------------------
+		Fall = true,
 
-MovementConfig.Animation = {
+		Dash = true,
 
-	FadeTime = 0.15,
+	},
+
+	Fall = {
+
+		Land = true,
+
+		Dash = true,
+
+	},
+
+	Land = {
+
+		Idle = true,
+
+		Walk = true,
+
+		Sprint = true,
+
+		Jump = true,
+
+		Dash = true,
+
+	},
+
+	Dash = {
+
+		Idle = true,
+
+		Walk = true,
+
+		Sprint = true,
+
+		Jump = true,
+
+		Fall = true,
+
+	},
 
 }
 

@@ -1,5 +1,3 @@
---A script for changing every player into block avatar type but retaining there shirl and pant if possible accessories
-
 local Players = game.Players
 
 function PlayerJoined(Player)

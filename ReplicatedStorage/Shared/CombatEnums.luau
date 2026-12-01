@@ -1,42 +1,54 @@
---CombatEnums.lua	
+-- CombatEnums.lua
+-- ReplicatedStorage.Shared
+-- ModuleScript
 
 local CombatEnums = {}
 
 --------------------------------------------------
--- States
+-- COMBAT STATES
 --------------------------------------------------
 
 CombatEnums.State = {
 
 	Idle = "Idle",
 
-	Attack = "Attack",
-	Recover = "Recover",
+	Attacking = "Attacking",
 
-	Block = "Block",
+	Blocking = "Blocking",
+
+	Parrying = "Parrying",
 
 	Stunned = "Stunned",
 
 }
 
 --------------------------------------------------
--- Actions
+-- ATTACK PHASES
 --------------------------------------------------
 
-CombatEnums.Action = {
+CombatEnums.AttackPhase = {
 
-	Attack = "Attack",
-	Block = "Block",
+	None = "None",
+
+	Startup = "Startup",
+
+	Active = "Active",
+
+	Recovery = "Recovery",
 
 }
 
 --------------------------------------------------
--- Weapons
+-- DEFENSE TYPES
 --------------------------------------------------
 
-CombatEnums.Weapon = {
+CombatEnums.Defense = {
 
-	Fist = "Fist",
+	None = "None",
+
+	Block = "Block",
+
+	Parry = "Parry",
 
 }
 
